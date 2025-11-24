@@ -16,7 +16,7 @@ class MyDataStore(private val context : Context) {
         private const val DATASTORE_NAME = "my_pref"
 
         val Context.dataStore : DataStore<Preferences> by preferencesDataStore(
-            name = "DATASTORE_NAME"
+            name = DATASTORE_NAME
         )
     }
 

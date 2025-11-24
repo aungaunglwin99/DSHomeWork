@@ -1,16 +1,14 @@
 package com.example.datastore
 
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kotlin.jvm.java
 
-class Login : AppCompatActivity() {
+class LoginActivity : AppCompatActivity() {
     lateinit var btLogin : Button
     lateinit var dataStore: MyDataStore
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,17 +16,17 @@ class Login : AppCompatActivity() {
         setContentView(R.layout.activity_login)
 
         btLogin = findViewById(R.id.btLogin)
-        dataStore = MyDataStore(this@Login)
+        dataStore = MyDataStore(this@LoginActivity)
 
         btLogin.setOnClickListener {
-            navigateLogout()
+            navigateHome()
         }
 
     }
 
-    fun navigateLogout() = lifecycleScope.launch {
+    fun navigateHome() = lifecycleScope.launch {
         dataStore.setIsLogIn(true)
-        startActivity(Intent(this@Login, Logout::class.java))
+        startActivity(Intent(this@LoginActivity, HomeActivity::class.java))
         finish()
     }
 }

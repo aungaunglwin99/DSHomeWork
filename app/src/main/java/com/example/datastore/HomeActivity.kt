@@ -8,26 +8,26 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kotlin.jvm.java
 
-class Logout : AppCompatActivity() {
+class HomeActivity : AppCompatActivity() {
     lateinit var btLogout : Button
     lateinit var dataStore: MyDataStore
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_logout)
+        setContentView(R.layout.activity_home)
 
         btLogout = findViewById(R.id.btLogout)
-        dataStore = MyDataStore(this@Logout)
+        dataStore = MyDataStore(this@HomeActivity)
 
         btLogout.setOnClickListener {
-            navigateLogout()
+            navigateLogin()
         }
 
     }
 
-    fun navigateLogout() = lifecycleScope.launch {
+    fun navigateLogin() = lifecycleScope.launch {
         dataStore.setIsLogIn(false)
-        startActivity(Intent(this@Logout, MainActivity::class.java))
+        startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
         finish()
 
     }
